@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Backend Test</title>
+</head>
+<body>
+    <h1>Backend Connection Test</h1>
+    <button onclick="testHealth()">Test Health Endpoint</button>
+    <button onclick="testRegister()">Test Register</button>
+    <div id="results"></div>
+
+    <script>
+        async function testHealth() {
+            try {
+                const response = await fetch('http://127.0.0.1:3000/api/health');
+                const data = await response.json();
+                document.getElementById('results').innerHTML += `<p>Health: ${JSON.stringify(data)}</p>`;
+            } catch (err) {
+                document.getElementById('results').innerHTML += `<p>Health Error: ${err.message}</p>`;
+            }
+        }
+
+        async function testRegister() {
+            try {
+                const response = await fetch('http://127.0.0.1:3000/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: 'Browser Test User',
+                        email: 'browser-test@example.com',
+                        password: 'testpass123'
+                    })
+                });
+                const data = await response.json();
+                document.getElementById('results').innerHTML += `<p>Register: ${JSON.stringify(data)}</p>`;
+            } catch (err) {
+                document.getElementById('results').innerHTML += `<p>Register Error: ${err.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
